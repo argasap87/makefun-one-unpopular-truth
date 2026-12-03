@@ -70,6 +70,12 @@ if (written !== ENTRY) {
 if (written.includes("\n") || written.includes("\r")) {
   throw new Error("entry.txt must be a single line");
 }
+// Revision (reviser session, 3 Dec 20:1x WIB): a leading or trailing
+// space would also hand the judge a different text than the 111-char
+// line above, so reject any padding around the sentence outright.
+if (written !== written.trim()) {
+  throw new Error("entry.txt must have no leading or trailing whitespace");
+}
 const terminators = (written.match(/[.!?]/g) ?? []).length;
 if (terminators !== 1 || !written.endsWith(".")) {
   throw new Error("entry.txt must be exactly one sentence");
